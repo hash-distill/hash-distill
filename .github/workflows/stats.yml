@@ -1,0 +1,65 @@
+name: Generate GitHub Stats Cards
+
+on:
+  # 每天 UTC 00:15（北京时间 08:15）自动更新一次
+  schedule:
+    - cron: "15 0 * * *"
+  # 支持在 Actions 页面手动触发
+  workflow_dispatch:
+  # 修改工作流或 README 推送到 main 时自动运行一次
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Light Mode cards (github)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Shanghai
+          AUTO_PUSH: false
+          THEME: github
+          ANIMATION: load
+
+      - name: Stage Light Mode cards
+        run: |
+          mkdir -p dist-stats
+          cp -r profile-summary-card-output/github dist-stats/github
+
+      - name: Generate Dark Mode cards (github_dark)
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Shanghai
+          AUTO_PUSH: false
+          THEME: github_dark
+          ANIMATION: load
+
+      - name: Stage Dark Mode cards
+        run: |
+          cp -r profile-summary-card-output/github_dark dist-stats/github_dark
+
+      - name: Push stats SVGs to stats branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: stats
+          build_dir: dist-stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

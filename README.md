@@ -22,12 +22,20 @@
 
 <br />
 
-<!-- GitHub Stats 统计卡片 -->
+<!-- GitHub Stats 统计卡片（GitHub Actions 静态生成，自动适配深浅模式） -->
 <h3>📈 GitHub Stats</h3>
 
 <p>
-  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=hash-distill&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=f48fb1&icon_color=f48fb1&count_private=true" alt="GitHub Stats" />
-  <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hash-distill&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=f48fb1" alt="Top Languages" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github_dark/3-stats.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github/3-stats.svg" />
+    <img alt="GitHub Stats" src="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github/3-stats.svg" height="195" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github_dark/1-repos-per-language.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github/1-repos-per-language.svg" />
+    <img alt="Top Languages" src="https://raw.githubusercontent.com/hash-distill/hash-distill/stats/github/1-repos-per-language.svg" height="195" />
+  </picture>
 </p>
 
 <br />
